@@ -43,6 +43,8 @@ const LINK_COLUMNS = [
     links: [
       { label: 'Home', href: '/' },
       { label: 'Contact Us', href: '/contact' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      { label: 'Delete Account', href: '/delete-account' },
     ],
   },
 ];
