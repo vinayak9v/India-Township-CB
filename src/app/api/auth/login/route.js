@@ -4,6 +4,7 @@ import jwt from "jsonwebtoken";
 import { generateOtp, setOtp, verifyOtp, resendWaitSeconds, clearOtp } from "@/lib/otpStore";
 import { sendOtpEmail } from "@/lib/nodemailer";
 import { isUserActive } from "@/lib/usersSchema";
+import { demoOtpFor } from "@/lib/demoLogin";
 
 const OTP_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
@@ -70,13 +71,17 @@ export async function POST(req) {
       return NextResponse.json({ success: false, error: `Please wait ${wait} seconds before requesting a new OTP.`, retryAfter: wait }, { status: 429 });
     }
 
-    const generatedOtp = generateOtp();
+    // The demo account gets its fixed code and no email; expiry and attempt limits still apply.
+    const demoOtp = demoOtpFor(user);
+    const generatedOtp = demoOtp ?? generateOtp();
     await setOtp(otpKey, generatedOtp, OTP_TTL_MS);
-    try {
-      await sendOtpEmail(email, generatedOtp, "login");
-    } catch (mailError) {
-      await clearOtp(otpKey);
-      throw mailError;
+    if (!demoOtp) {
+      try {
+        await sendOtpEmail(email, generatedOtp, "login");
+      } catch (mailError) {
+        await clearOtp(otpKey);
+        throw mailError;
+      }
     }
 
     return NextResponse.json({ success: true, message: `OTP sent to ${email}` });
