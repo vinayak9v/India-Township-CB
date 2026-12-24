@@ -8,7 +8,7 @@ export const metadata = {
     "How India Township collects, uses and protects your information on the India Township website and mobile app.",
 };
 
-const SUPPORT_EMAIL = "contact@indiantownship.com";
+const SUPPORT_EMAIL = "Indiatownships@gmail.com";
 const LAST_UPDATED = "22 December 2026";
 
 const SECTIONS = [

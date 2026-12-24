@@ -89,7 +89,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <h3 className="text-sm font-bold text-[#0a1629] mb-1">Email</h3>
-                <a href="mailto:contact@indiantownship.com" className="text-sm text-slate-500 hover:text-[#d9982b] break-all">contact@indiantownship.com</a>
+                <a href="mailto:Indiatownships@gmail.com" className="text-sm text-slate-500 hover:text-[#d9982b] break-all">Indiatownships@gmail.com</a>
               </div>
             </div>
 

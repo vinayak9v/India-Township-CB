@@ -7,7 +7,7 @@ export const metadata = {
   description: "How to request deletion of your India Township account and the data linked to it.",
 };
 
-const SUPPORT_EMAIL = "contact@indiantownship.com";
+const SUPPORT_EMAIL = "Indiatownships@gmail.com";
 const MAILTO = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("Delete my account")}&body=${encodeURIComponent(
   "Please delete my India Township account.\n\nRegistered email:\nRegistered mobile number:\n"
 )}`;

@@ -7,7 +7,7 @@ import { MapPin, Phone, Mail, Clock, ChevronUp, ShieldCheck } from 'lucide-react
 
 const SUPPORT_PHONE = '+91 98765 43210';
 const SUPPORT_PHONE_HREF = 'tel:+919876543210';
-const SUPPORT_EMAIL = 'contact@indiantownship.com';
+const SUPPORT_EMAIL = 'Indiatownships@gmail.com';
 const OFFICE_ADDRESS = 'India Township HQ, India';
 
 // Only links to pages that exist on the site
